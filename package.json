@@ -1,0 +1,12 @@
+{
+  "name": "agent-mesh",
+  "version": "0.1.0",
+  "description": "A live visualizer of multiple AI agents working together over A2A and MCP, loading skills on demand.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve -l 5173 .",
+    "check": "node --check src/main.js && node --check src/scene.js && node --check src/glyphs.js && node --check src/data/agents.js && node --check src/data/scenarios.js"
+  },
+  "license": "MIT"
+}

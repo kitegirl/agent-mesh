@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent mesh</title>
+  <meta name="description" content="A live visualizer of AI agents on different frameworks working one task together: A2A messages between agents, MCP calls to tools, and skills loaded on demand.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d12'/%3E%3Cg stroke='%23d97757' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M16 5v22M5 16h22M8.2 8.2l15.6 15.6M23.8 8.2L8.2 23.8'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="Agent mesh: agents, MCP servers and skills exchanging live messages"></canvas>
+
+  <header class="hud hud-top">
+    <div class="brand">
+      <h1>Agent <em>mesh</em></h1>
+      <p>Six agents, six frameworks, one task. Messages travel over A2A, tool calls over MCP, and skills load on demand. Click any node to inspect it.</p>
+    </div>
+    <div class="controls" role="group" aria-label="Playback">
+      <label class="select">
+        <span class="sr-only">Scenario</span>
+        <select id="scenario" aria-label="Scenario"></select>
+      </label>
+      <button id="play" class="btn" type="button" aria-pressed="true">Pause</button>
+      <button id="step" class="btn" type="button" disabled>Step</button>
+      <div class="seg" role="group" aria-label="Speed">
+        <button type="button" data-speed="0.5">½×</button>
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="2">2×</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="hud legend" aria-label="Legend and counters">
+    <div class="leg"><i class="dot mcp"></i><span>MCP</span><b id="c-mcp">0</b><small>tool calls</small></div>
+    <div class="leg"><i class="dot a2a"></i><span>A2A</span><b id="c-a2a">0</b><small>messages</small></div>
+    <div class="leg"><i class="dot skill"></i><span>Skill</span><b id="c-skill">0</b><small>loaded</small></div>
+    <div class="status"><i class="live" id="live"></i><span id="status">00:00.0</span><span id="run" class="run">run 1</span></div>
+  </aside>
+
+  <section class="hud log" id="log" aria-label="Event log">
+    <ol id="log-list" aria-live="polite"></ol>
+  </section>
+
+  <aside class="hud detail" id="detail" hidden>
+    <button class="close" id="detail-close" type="button" aria-label="Close details">×</button>
+    <header>
+      <canvas id="detail-glyph" width="96" height="96" aria-hidden="true"></canvas>
+      <div>
+        <h2 id="d-name"></h2>
+        <p id="d-sub"></p>
+      </div>
+    </header>
+    <p id="d-role" class="role"></p>
+    <dl id="d-facts"></dl>
+    <h3>Recent activity</h3>
+    <ol id="d-events"></ol>
+  </aside>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
